@@ -139,6 +139,24 @@ And just like the section on adding buttons, it's generally the same approach fo
 ```
 > For the toolbar buttons, the callback will be called only once, so you can call other functions within it, without incurring multiple calls it it.
 
+## Customized rendering
+If you need your button for example to be rendered using a custom view that you created, here's how you will do it.
+```php
+public function configureButtons()
+    {
+        $this->makeCustomButton([
+            'icon' => 'fa-print',
+            'name' => 'print',
+            'class' => 'btn btn-default',
+            'renderCustom' => function ($data) {
+                // just make sure the custom view exists
+                return view('resources.buttons.print', $data)->render();
+            },
+            'link' => url("/print")
+        ]);
+    }
+```
+
 ## Removing all buttons on the grid
 This is possible. Just call the `clearAllButtons` function. Like this;
 ```php
