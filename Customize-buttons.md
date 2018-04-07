@@ -11,7 +11,7 @@ The grid comes with 5 default buttons. This are `create`, `update`, `delete`, `v
 ```
 
 ## Button attributes
-The button's PHP class uses the magic functions `__set` and `__get`, so you can actually add any property, and it will be magically set as a `public` property. The already existing attributes are shown below;
+The button's PHP class uses the magic functions `__set` and `__get`, so you can actually add any property, and it will be magically set as a `public` property. The already existing attributes are shown below, along with their defaults.
 ```php
 // an icon for the button, as chosen from font-awesome. Defaults to null
 'icon' => 'fa-user';
@@ -35,8 +35,8 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 'pjaxEnabled' => true;
 ```
 
-## Adding custom ones
-Within the `configureButtons` function, call the `makeCustomButton` like this;
+## Adding custom buttons
+Within the `configureButtons` function, call the `makeCustomButton` and pass in any of the attributes listed above in the array.
 
 ```php
 public function configureButtons()
@@ -48,12 +48,11 @@ public function configureButtons()
     }
 ```
 
-Just like that, and your custom button will be rendered on the grid.
+Just like that, and your custom button will be rendered on the grid when you reload your page.
 
 
 ### Adding buttons with url's dependent on the data items
-It's inevitable that a scenario like this would pop up. In this case, the `url` property can be defined as a callback, like so;
-
+It's inevitable that a scenario like this would pop up. In this case, the `url` property can be defined as a callback, like this;
 ```php
 public function configureButtons()
     {
@@ -69,10 +68,10 @@ public function configureButtons()
         ], 'row');
     }
 ```
-> since the data item is only available when the loop to render the rows has began, the location of this button should be `row`. Otherwise it won't work
+> since the data item is only available when the loop to render the rows has began, the location of this button should be `row`. Otherwise it won't work.
 
 
-It's worth noting that the callback is not restricted to buttons rendered on the `rows` section. The same can also be applied to a `toolbar` button, but in a slightly modified way. In this case, the `link` shall be a `callable` which accepts no arguments. Like so;
+It's worth noting that the callback is not restricted to buttons rendered on the `rows` section. The same can also be applied to a `toolbar` button, but in a slightly modified way. In this case, the `link` shall be a `callable` which accepts no arguments.
 
 ```php
 public function configureButtons()
@@ -101,14 +100,11 @@ Need to make a button appear to the far right/left of another?. This is how you 
         ]);
     }
 ```
-> Its a simple sort on the collection of the buttons based on the `$position` attribute. [see here](https://github.com/leantony/laravel-grid/blob/63d4160701aec0268277a5d9e698408c2e9b9375/src/Grid.php#L522-L536)
+> It's actually a simple sort on the collection of the buttons based on the `$position` attribute. [see here](https://github.com/leantony/laravel-grid/blob/63d4160701aec0268277a5d9e698408c2e9b9375/src/Grid.php#L522-L536)
 
 
-### Enforcing actions to a button based on the data item
-Sometimes you might need to display a specific button, only when say, the user owns a record. Consider a case where you want a user to only `delete` records that they
-have created/own, and only view the others. As with the [adding part](#Adding buttons with url's dependent on the data items), where a callback was used, the
-same applies here. Like this;
-
+### Enforcing access to a button based on the data item
+Sometimes you might need to display a specific button, only when say, the user owns a record. Consider a case where you want a user to only `delete` records that they have created/own, and only view the others. Here's how you will do it;
 ```php
     //
     public function configureButtons()
@@ -124,11 +120,10 @@ same applies here. Like this;
         ]);
     }
 ```
-> The `renderIf` callable runs on each iteration of the grid. So on each iteration you will have access to the item being iterated upon.
+> The `renderIf` callable runs on each time a row is rendered. To prevent re-execution of a function call to get data to be used in the callback, be sure to pass the data to the callback using the `use($var)` keyword.
 
 
-And just like the section on adding buttons, its generally the same approach for a button on the `toolbar`. The `renderIf` callback takes no arguments. 
-Consider a case where you need to render the `create` button only when a user is logged in. Here's how you will do it;
+And just like the section on adding buttons, it's generally the same approach for a button on the `toolbar`. The `renderIf` callback takes no arguments. Consider a case where you need to render the `create` button only when a user is logged in. Here's how you will do it;
 
 > Just note that the call is to the `editToolbarButton` in this case
 ```php
@@ -142,6 +137,7 @@ Consider a case where you need to render the `create` button only when a user is
         ]);
     }
 ```
+> For the toolbar buttons, the callback will be called only once, so you can call other functions within it, without incurring multiple calls it it.
 
 ## Removing all buttons on the grid
 This is possible. Just call the `clearAllButtons` function. Like this;
