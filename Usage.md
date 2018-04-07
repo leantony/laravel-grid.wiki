@@ -111,10 +111,7 @@ Then display the grid on your view like this;
 {!! $grid !!}
 ```
 
-You should see something like this (see the image below). Feel free to check out the [sample app](http://laravel-grid.herokuapp.com). Also for reference, its source code is [here](https://github.com/leantony/laravel-grid-app)
-
-
-![sample](docs/sample.png)
+Navigate to your page, and you should see it. For a quick preview, feel free to check out the [sample app](http://laravel-grid.herokuapp.com). Also for reference, its source code is [here](https://github.com/leantony/laravel-grid-app)
 
 
 To enable javascript utilities such as Pjax, ensure that you have their dependencies included on your page/layout. Once you have done that, ensure that you have a `@push('grid_js')` section on your view/layout, just after the required javascript dependencies. This is the point where the grid's javscript will be injected. An example is as shown below;
