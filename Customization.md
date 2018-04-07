@@ -1,4 +1,3 @@
-# Customization
 Most of the grid's functionality is customizable, and for that which is not, am working on it. However, you should be able to;
 + Customize existing buttons
 + Customizing the grid columns
