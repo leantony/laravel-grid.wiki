@@ -4,6 +4,29 @@ The grid comes with support for bootstrap's modal component. Please check the [p
 
 You also need to have published the grid's assets. If you haven't done that already, run the command `php artisan vendor:publish --provider="Leantony\Grid\Providers\ServiceProvider"`
 
+# Include the grid's javascript asset on your page
+Add this to your layout. Just some basic setup.
+```php
+<head>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    // .. other stuff
+</head>
+// .. layout code
+
+// .. other javascript assets, e.g Jquery, bootstrap, Pjax, etc
+<script src="{{ asset('vendor/leantony/grid/js/grid.js') }}"></script>
+<script>
+    // ensure the CSRF header is sent in an AJAX request.
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+</script>
+@stack('grid_js')
+```
+> The `@stack('grid_js')` will ensure that the javascript for any grid you create is automatically injected on the page.
+
 # Add the modal container to your page
 This is a simple laravel view that comes with the grid installation. It will serve as an injection point for the modal HTML. Ideally, this view should be included on your layout.
 ```php
