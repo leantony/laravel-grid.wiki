@@ -157,6 +157,29 @@ public function configureButtons()
     }
 ```
 
+## Enable/disable modal popup
+Please read the section on [how to add a modal popup](https://github.com/leantony/laravel-grid/wiki/Add-modal) so that you add a popup to your buttons action. Nonetheless, this is how you will enable/disable one.
+```php
+public function configureButtons()
+    {
+       // enabling
+        $this->editToolbarButton('create', [
+            'class' => 'btn btn-success show_modal_form'
+        ]);
+    }
+```
+
+```php
+public function configureButtons()
+    {
+       // disabling
+        $this->editToolbarButton('create', [
+            'class' => 'btn btn-primary'
+        ]);
+    }
+```
+It's as easy as removing or adding the class `show_modal_form`.
+
 ## Removing all buttons on the grid
 This is possible. Just call the `clearAllButtons` function. Like this;
 ```php
