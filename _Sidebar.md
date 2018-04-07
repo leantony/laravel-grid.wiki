@@ -1,3 +1,5 @@
-+ Installation
-+ Usage
-+ Customization
++ [[Installation|Installation]]
++ [[Usage|Usage]]
++ [[Customization|Customization]]
+  + [[Buttons|Customize-buttons]]
+  + [[Columns|Customize-columns]]
