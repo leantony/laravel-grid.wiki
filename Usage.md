@@ -1,6 +1,4 @@
-## Usage
-A laravel command is available to make it easy to create grids. 
-Once installed, just run the command:
+A laravel command is available to make it easy to create grids. Once installed, just run the command:
 ```php
 php artisan make:grid --model="{modelClass}"
 ```
@@ -8,7 +6,7 @@ Just make sure you replace `{modelClass}` with your actual `eloquent` model clas
 ```php
 php artisan make:grid --model="App\User"
 ```
-Once this is run, a grid will be generated. Default namespace for grid generation is `App\Grids`.
+Once this is run, a grid will be generated. Default namespace for grid generation is `App\Grids`. If a grid for that model class exists, you will be provided an option to overwrite or skip them.
 
 Once the generation of the grid is done, you can add add it in your controller like this. E.g a `user` model grid:
 
@@ -44,7 +42,6 @@ class UsersController extends Controller
         $this->app->bind(UsersGridInterface::class, UsersGrid::class);
     }
 ```
-
 
 Otherwise, you can also instantiate the grid class like any other class then inject any constructor dependencies you might need.
 ```php
