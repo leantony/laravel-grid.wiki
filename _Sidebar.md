@@ -3,3 +3,4 @@
 + [[Customization|Customization]]
   + [[Buttons|Customize-buttons]]
   + [[Columns|Customize-columns]]
+  + [[Modal support|utilize-modal]]
