@@ -25,10 +25,15 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 // function that will be called to determine if the button will be displayed. Defaults to null
 'renderIf' => function() {return true;};
 
-// a link for this button. using the function specified will get an already existing route. Otherwise you can use any of // laravel's helper functions to get a url. Defaults to #. It accepts both a string and a callback. See the scenarios below
+// a link for this button. using the function specified will get an already existing route. 
+// Otherwise you can use any of // laravel's helper functions to get a url. 
+// Defaults to #. It accepts both a string and a callback. See the scenarios below
 'url' => route('users.index');
 
-// where to the left or right with respect to other buttons would it be displayed. Higher means it will slide over to the // far left and lower means it will slide over to the far right. It's actually a sort callback run over the collection of // buttons, and this argument passed in the callback as an argument. Defaults to `null`
+// where to the left or right with respect to other buttons would it be displayed. 
+// Higher means it will slide over to the far left and lower means it will slide over to the far right. 
+// It's actually a sort callback run over the collection of buttons, and this argument passed in the callback as an argument. 
+// Defaults to `null`
 'position' => 99;
 
 // if an action on it would trigger a PJAX action. Defaults to false
