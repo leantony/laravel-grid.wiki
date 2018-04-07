@@ -56,7 +56,8 @@ This is identical to creating any laravel view. You may copy the sample included
         {!! BootForm::bind($data) !!}
     @endif
     {!! BootForm::text('Name', 'name') !!}
-    {!! BootForm::textArea('Email', 'email') !!}
+    {!! BootForm::text('Email', 'email') !!}
+    {!! BootForm::password('Password', 'password') !!}
 </div>
 <div class="modal-footer">
     <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp;{{ 'Close' }}
