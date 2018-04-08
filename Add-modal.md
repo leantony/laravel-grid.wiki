@@ -1,14 +1,16 @@
-The grid comes with support for bootstrap's modal component. Please check the [pre-requisites](https://github.com/leantony/laravel-grid/wiki/Installation#requirements) section to know what to include for this to work. But including the required assets alone is not enough. Assuming you have all the requirements ready, this are the steps you will follow to render a modal on your page, when you click the 'create' button.
+The grid comes with support for bootstrap's modal component. Please check the [pre-requisites](https://github.com/leantony/laravel-grid/wiki/Installation#requirements) section to know what to include for this to work.
 
-> For this steps, we will be assuming you want a modal displayed when you click on the 'create' button, so that you get a form that will help you create a user. This of course also assumes you already have a grid generated already.
-
+But including the required assets alone is not enough. Assuming you have all the requirements ready, this are the steps you will follow to render a modal on your page, when you click the 'create' button.
 You also need to have published the grid's assets. If you haven't done that already, run the command;
 
 ```php
 php artisan vendor:publish --provider="Leantony\Grid\Providers\ServiceProvider"
 ```
+> For this steps, we will be assuming you want a modal displayed when you click on the 'create' button, so that you get a form that will help you create a user. This of course also assumes you already have a grid generated already.
 
-# Include the grid's javascript asset on your page
+This are the steps;
+
+# Include the grid's JavaScript asset on your page
 Add this to your layout. Just some basic setup.
 ```php
 <head>
