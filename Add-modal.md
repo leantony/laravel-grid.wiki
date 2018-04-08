@@ -2,7 +2,8 @@ The grid comes with support for bootstrap's modal component. Please check the [p
 
 > For this steps, we will be assuming you want a modal displayed when you click on the 'create' button, so that you get a form that will help you create a user. This of course also assumes you already have a grid generated already.
 
-You also need to have published the grid's assets. If you haven't done that already, run the command `php artisan vendor:publish --provider="Leantony\Grid\Providers\ServiceProvider"`
+You also need to have published the grid's assets. If you haven't done that already, run the command 
+`php artisan vendor:publish --provider="Leantony\Grid\Providers\ServiceProvider"`
 
 # Include the grid's javascript asset on your page
 Add this to your layout. Just some basic setup.
