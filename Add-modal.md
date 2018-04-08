@@ -131,3 +131,4 @@ This should also be pretty straightforward. The major change should be returning
     }
 ```
 This should be enough. You can then reload your page, and click on the `create` button on your grid. The modal will be loaded dynamically via AJAX, and it should pop up.
+You can refer to the example application [here](http://laravel-grid.herokuapp.com), for a demo.
