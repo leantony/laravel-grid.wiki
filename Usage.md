@@ -30,7 +30,7 @@ class UsersController extends Controller
     }
 }
 ```
-> If you inject the interface on the controller, just make sure that you add a binding to the service provider. Like this;
+> If you inject the interface on the controller, just make sure that you add a binding to the `AppServiceprovider`. Like this;
 ```php
      /**
      * Register any application services.
