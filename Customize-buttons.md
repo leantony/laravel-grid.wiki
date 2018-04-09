@@ -94,7 +94,7 @@ public function configureButtons()
         ], 'toolbar'); // means this button will be placed on the toolbar. Try 'row' to place it on the rows. Defaults to 'toolbar'
     }
 ```
-You can also choose to call `addRowButton` or `addToolbarButton` to achieve the same task.
+You can also choose to call `addRowButton` or `addToolbarButton` to achieve the same task. These methods accept an instance of the `GenericButtonClass`, which you can create and set the attributes by chaining the methods (see below).
 ```php
 public function configureButtons()
     {
@@ -217,21 +217,11 @@ public function configureButtons()
     {
        // enabling
         $this->editToolbarButton('create', [
-            'class' => 'btn btn-success show_modal_form'
+            // set to false to disable
+            'showModal' => false
         ]);
     }
 ```
-
-```php
-public function configureButtons()
-    {
-       // disabling
-        $this->editToolbarButton('create', [
-            'class' => 'btn btn-primary'
-        ]);
-    }
-```
-It's as easy as removing or adding the class `show_modal_form`.
 
 ## Enable/disable pjax on button click
 The grid supports PJAX out of the box. You just need to have the JQuery, the [pjax library](https://github.com/defunkt/jquery-pjax) and a [middleware handler](https://gist.github.com/JeffreyWay/8526696b6f29201c4e33) on your project. The pjax container is the grid ID itself. Any generated PJAX events would target this container. Here's how to enable/disable PJAX on your buttons.
@@ -240,16 +230,8 @@ public function configureButtons()
     {
        // enabling
         $this->editToolbarButton('create', [
+            // set to false to disable
             'pjaxEnabled' => true,
-        ]);
-    }
-```
-```php
-public function configureButtons()
-    {
-       // disabling
-        $this->editToolbarButton('create', [
-            'pjaxEnabled' => false,
         ]);
     }
 ```
