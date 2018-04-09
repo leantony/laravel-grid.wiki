@@ -98,7 +98,8 @@ You can also choose to call `addRowButton` or `addToolbarButton` to achieve the 
 ```php
 public function configureButtons()
     {
-        // the first argument is specifies the key by which the button will be referenced by in the buttons array. This key can later be used when editing the button
+        // the first argument is specifies the key by which the button will be referenced by in the buttons array. 
+        // This key can later be used when editing the button
         $this->addToolbarButton('home', (new GenericButton())->setName('Home')
                                                              ->setUrl('/'));
 ```
