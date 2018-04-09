@@ -133,5 +133,3 @@ To enable javascript utilities such as Pjax, ensure that you have their dependen
 ```html
 <meta name="csrf-token" content="{{ csrf_token() }}">
 ```
-
-To customize the grid, check out [the customization section](docs/customization.md). Following the instructions above should get you on the right track. However, if you run into any issues, please be sure to [raise it](https://github.com/leantony/laravel-grid/issues/new).
