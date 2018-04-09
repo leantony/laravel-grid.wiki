@@ -4,7 +4,7 @@ php artisan make:grid --model="{modelClass}"
 ```
 Just make sure you replace `{modelClass}` with your actual `eloquent` model class. E.g
 ```php
-php artisan make:grid --model="App\User"
+php artisan make:grid --model="App\\User"
 ```
 Once this is run, a grid will be generated. Default namespace for grid generation is `App\Grids`. If a grid for that model class exists, you will be provided an option to overwrite or skip them.
 
