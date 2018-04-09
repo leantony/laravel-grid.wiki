@@ -102,6 +102,7 @@ public function configureButtons()
         // This key can later be used when editing the button
         $this->addToolbarButton('home', (new GenericButton())->setName('Home')
                                                              ->setUrl('/'));
+    }
 ```
 Just like that, and your custom button will be rendered on the grid when you reload your page.
 
