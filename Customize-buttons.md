@@ -225,7 +225,7 @@ public function configureButtons()
 ```
 
 ## Enable/disable pjax on button click
-The grid supports PJAX out of the box. You just need to have the JQuery, the [pjax library](https://github.com/defunkt/jquery-pjax) and a [middleware handler](https://gist.github.com/JeffreyWay/8526696b6f29201c4e33) on your project. The pjax container is the grid ID itself. Any generated PJAX events would target this container. Here's how to enable/disable PJAX on your buttons.
+The grid supports PJAX out of the box. You just need to have the JQuery, the [pjax library](https://github.com/defunkt/jquery-pjax) and a [middleware handler](https://gist.github.com/JeffreyWay/8526696b6f29201c4e33) on your project. The pjax container is automatically set to the grid ID itself, and passed into javascript. Any generated PJAX events would target this container. Here's how to enable/disable PJAX on your buttons.
 ```php
 public function configureButtons()
     {
