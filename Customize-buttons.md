@@ -11,13 +11,30 @@ The grid comes with 5 default buttons. This are `create`, `update`, `delete`, `v
 ```
 
 ## Button attributes
-The button's PHP class uses the magic functions `__set` and `__get`, so you can actually add any property, and it will be magically set as a `public` property. The already existing attributes are shown below, along with their defaults.
+The button's PHP class uses the magic functions `__set` and `__get`, so you can actually add any property, and it will be magically set as a `public` property. The already existing attributes are shown below, and their sample values / defaults.
 ```php
 // an icon for the button, as chosen from font-awesome. Defaults to null
 'icon' => 'fa-user';
 
-// the name of the button. Defaults to Unknown
+// the name of the button. Defaults to 'unknown'.
+// the name is actually set on the view itself using the ucwords function, so you may pass your name in lowercase.
 'name' => 'custom';
+
+// the title of the button. Will be added as a `title` HTML attribute. Defaults to an empty string
+'title' => '',
+
+// the type of the button. Defines the location where the button will be placed on the grid.
+// can be one of `row` or `toolbar`. Defaults to toolbar
+'type' => 'toolbar',
+
+// HTML5 data attributes that you may use in javascript. You need to supply them as a key value pair, with the key only having the data-{name} part. 
+// E.g 'data-url' will be represented as ['url' => 'someurl']
+// defaults to an empty array
+'dataAttributes' => [],
+
+// the HTML ID of the grid. Used for PJAX actions to be added as the target container. 
+// No need to change this. It is added by the grid itself
+'gridId' => 'grid-id',
 
 // css class for the button. Defaults to `btn btn-default`
 'class' => 'btn btn-default';
@@ -25,9 +42,8 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 // function that will be called to determine if the button will be displayed. Defaults to null
 'renderIf' => function() {return true;};
 
-// a link for this button. using the function specified will get an already existing route. 
-// Otherwise you can use any of // laravel's helper functions to get a url. 
-// Defaults to #. It accepts both a string and a callback. See the scenarios below
+// a link for this button. You can use any of laravel's helper functions to get a url. 
+// Defaults to '#'. It accepts both a string and a callback. See the scenarios below
 'url' => route('users.index');
 
 // where to the left or right with respect to other buttons would it be displayed. 
@@ -36,8 +52,34 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 // Defaults to `null`
 'position' => 99;
 
-// if an action on it would trigger a PJAX action. Defaults to false
+// if a user click on it would trigger a PJAX action. Defaults to false
 'pjaxEnabled' => true;
+```
+
+## Button locations
+The buttons can be located on two areas on the grid. The `toolbar` which is on the top and the `row` which is on each data element on the grid.
++ Row - useful for user actions that are data dependent. E.g viewing a record, or deleting it.
++ Toolbar - useful for user actions that are not data dependent. E.g creating a record, exporting the data, refreshing the grid, printing, etc.
+
+## Editing buttons
+For this action, you need to call the `editRowButton` or `editToolbarButton` depending on where your button is. Of course you also need to supply the `name` of the button you are editing. If the button does not exist, an error will be triggered.
+```php
+public function configureButtons()
+    {
+        // editing the view button
+        $this->editRowButton('view', [
+            'name' => 'view item',
+        ]);
+    }
+```
+```php
+public function configureButtons()
+    {
+        // editing the refresh button
+        $this->editToolbarButton('refresh', [
+            'name' => 'Refresh grid',
+        ]);
+    }
 ```
 
 ## Adding custom buttons
@@ -54,7 +96,6 @@ public function configureButtons()
 ```
 
 Just like that, and your custom button will be rendered on the grid when you reload your page.
-
 
 ### Adding buttons with url's dependent on the data items
 It's inevitable that a scenario like this would pop up. In this case, the `url` property can be defined as a callback, like this;
@@ -184,6 +225,27 @@ public function configureButtons()
     }
 ```
 It's as easy as removing or adding the class `show_modal_form`.
+
+## Enable/disable pjax on button click
+The grid supports PJAX out of the box. You just need to have the JQuery, the [pjax library](https://github.com/defunkt/jquery-pjax) and a [middleware handler](https://gist.github.com/JeffreyWay/8526696b6f29201c4e33) on your project. The pjax container is the grid ID itself. Any generated PJAX events would target this container. Here's how to enable/disable PJAX on your buttons.
+```php
+public function configureButtons()
+    {
+       // enabling
+        $this->editToolbarButton('create', [
+            'pjaxEnabled' => true,
+        ]);
+    }
+```
+```php
+public function configureButtons()
+    {
+       // disabling
+        $this->editToolbarButton('create', [
+            'pjaxEnabled' => false,
+        ]);
+    }
+```
 
 ## Removing all buttons on the grid
 This is possible. Just call the `clearAllButtons` function. Like this;
