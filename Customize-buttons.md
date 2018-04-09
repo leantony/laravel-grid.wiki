@@ -33,7 +33,7 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 'dataAttributes' => [],
 
 // the HTML ID of the grid. Used for PJAX actions to be added as the target container. 
-// No need to change this. It is added by the grid itself
+// No need to change this. It is added for you.
 'gridId' => 'grid-id',
 
 // css class for the button. Defaults to `btn btn-default`
@@ -94,7 +94,14 @@ public function configureButtons()
         ], 'toolbar'); // means this button will be placed on the toolbar. Try 'row' to place it on the rows. Defaults to 'toolbar'
     }
 ```
-
+You can also choose to call `addRowButton` or `addToolbarButton` to achieve the same task.
+```php
+public function configureButtons()
+    {
+        // the first argument is specifies the key by which the button will be referenced by in the buttons array. This key can later be used when editing the button
+        $this->addToolbarButton('home', (new GenericButton())->setName('Home')
+                                                             ->setUrl('/'));
+```
 Just like that, and your custom button will be rendered on the grid when you reload your page.
 
 ### Adding buttons with url's dependent on the data items
