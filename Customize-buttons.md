@@ -118,7 +118,7 @@ public function configureButtons()
             'class' => 'btn btn-default',
             // $gridName represents a short singular name for the grid. E.g `Users` for a grid name resolves to `user`
             // $gridItem represents the current data item being iterated on. It should be an eloquent model instance
-            'link' => function($gridName, $gridItem) {
+            'url' => function($gridName, $gridItem) {
                 return route('users.show', [$gridName => $gridItem->id]);
             },
         ], 'row');
@@ -137,7 +137,7 @@ public function configureButtons()
             'name' => 'custom',
             'class' => 'btn btn-default',
             // no arguments for this callback
-            'link' => function() {
+            'url' => function() {
                 return route('users.index');
             },
         ]);
@@ -208,7 +208,7 @@ public function configureButtons()
                 // just make sure the custom view exists
                 return view('resources.buttons.print', $data)->render();
             },
-            'link' => url("/print")
+            'url' => url("/print")
         ]);
     }
 ```
