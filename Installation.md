@@ -1,4 +1,6 @@
 ## Requirements
+You'll need at least laravel `v5.5` to get started.
+
 The grid supports [pjax](https://github.com/defunkt/jquery-pjax) out of the box. For pjax support on laravel, try - [spatie/laravel-pjax](https://github.com/spatie/laravel-pjax), or create the middleware on your own using [jeffrey way's middleware.](https://gist.github.com/JeffreyWay/8526696b6f29201c4e33)
 
 + Bootstrap 3 (for the styling)
