@@ -1,14 +1,13 @@
-The grid comes with support for bootstrap's modal component. Please check the [pre-requisites](https://github.com/leantony/laravel-grid/wiki/Installation#requirements) section to know what to include for this to work.
+The grid comes with support for bootstrap's modal component.
 
-But including the required assets alone is not enough. Assuming you have all the requirements ready, this are the steps you will follow to render a modal on your page, when you click the 'create' button.
+You'll have to create the modal form yourself, so including the required assets alone is not enough. But don't worry. It's just like creating any other laravel view.
+Assuming you have all the requirements ready, this are the steps you will follow to render a modal on your page, when you click the 'create' button.
 You also need to have published the grid's assets. If you haven't done that already, run the command;
 
 ```php
-php artisan vendor:publish --provider="Leantony\Grid\Providers\ServiceProvider"
+php artisan vendor:publish --provider="Leantony\Grid\Providers\GridServiceProvider"
 ```
 > For this steps, we will be assuming you want a modal displayed when you click on the 'create' button, so that you get a form that will help you create a user. This of course also assumes you already have a grid generated already.
-
-Also ensure that your `button` is set to work with PJAX, when clicked. You can read [this section](https://github.com/leantony/laravel-grid/wiki/Customize-buttons#enabledisable-pjax-on-button-click) to see how this can be achieved.
 
 This are the steps to adding modal functionality;
 
@@ -37,7 +36,7 @@ Add this to your layout. Just some basic setup.
 
 # Add the modal container to your page
 This is a simple laravel view that comes with the grid installation. It will serve as an injection point for the modal HTML. Ideally, this view should be included on your layout.
-```php
+```html
 // .. layout code
 <div class="container">
     @yield('content')
@@ -47,35 +46,27 @@ This is a simple laravel view that comes with the grid installation. It will ser
 ```
 
 # Create the modal view
-This is identical to creating any laravel view. You may copy the sample included with the package, and this can be found once you publish the resources for the package. The copy can be found at `resources/views/vendor/leantony/modal/form-sample.blade.php`. Feel free to alter it to suit your needs, while avoiding the obvious parts - class names, HTML id's, etc since they are used in javascript.
-```php
-@if(isset($method))
-    {!! BootForm::openHorizontal(['sm' => [4, 8], 'lg' => [2, 10]])->action($route)->class('form-horizontal')->id('modal_form')->data($dataVars ?? [])->$method() !!}
-@else
-    {!! BootForm::openHorizontal(['sm' => [4, 8], 'lg' => [2, 10]])->action($route)->class('form-horizontal')->id('modal_form')->data($dataVars ?? [])->post() !!}
-@endif
-<div class="modal-header">
-    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-    <h4 class="modal-title">{{ ucwords($action . ' '. class_basename($model)) }}</h4>
+You can use the template below to get started. The `Modal` facade is available to help with rendering repeated boilerplate. All you have to do now is customize the form inputs to match your needs.
+```html
+{!! Modal::start($modal) !!}
+<div class="form-group row">
+    <label for="input_name" class="col-sm-2 col-form-label">Name:</label>
+    <div class="col-sm-10">
+        <input type="text" class="form-control" id="input_name" name="name"
+               placeholder="Enter name" value="{{ isset($user) ? $user->name : old('name')}}">
+    </div>
 </div>
-<div class="modal-body">
-    <div id="modal-notification"></div>
-    @if(isset($data))
-        {!! BootForm::bind($data) !!}
-    @endif
-    {!! BootForm::text('Name', 'name') !!}
-    {!! BootForm::text('Email', 'email') !!}
-    {!! BootForm::password('Password', 'password') !!}
+<div class="form-group row">
+    <label for="input_email" class="col-sm-2 col-form-label">Email:</label>
+    <div class="col-sm-10">
+        <input type="email" class="form-control" id="input_email"
+               name="email" placeholder="Enter email" value="{{ isset($user) ? $user->email : old('email')}}">
+    </div>
 </div>
-<div class="modal-footer">
-    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-times"></i>&nbsp;{{ 'Close' }}
-    </button>
-    <button type="submit" class="btn btn-success"><i class="fa fa-floppy-o"></i>&nbsp;{{ 'Save' }}</button>
-</div>
-{!! BootForm::close() !!}
+{!! Modal::end() !!}
 ```
-Then name it `users_modal.blade.php`.
-> The provided form sample uses [bootforms](https://github.com/avengers/bootforms) to reduce HTML boilerplate.
+
+Then name it sth like `users_modal.blade.php`.
 
 # Add a controller method to handle fetching of the modal form
 This is pretty straightforward. You're only writing code to load the form you've created just above and passing in the variables from the controller.
@@ -89,22 +80,50 @@ This is pretty straightforward. You're only writing code to load the form you've
      */
     public function create(Request $request)
     {
-        $data = [
+        $modal = [
             'model' => class_basename(User::class),
             'route' => route('users.store'),
             'action' => 'create',
-            'dataVars' => [
-                // you'll need this so that the PJAX container(grid) can be refreshed once you create a record
-                'pjax-target' => '#' . $request->get('ref')
-            ]
+            'pjaxContainer' => $request->get('ref'),
         ];
+
         // modal
-        return view('users_modal', $data)->render();
+        return view('users_modal', compact('modal'))->render();
     }
 ```
-> We use render(), so that just the HTML for the form is sent as a string, instead of the layout n etc.
+> We use `render()`, so that just the HTML for the form is sent as a string, instead of the layout n etc.
 
-By this point, clicking the grid's create button should be enough to render the modal. However, we also need to have an action to handle the POSTING of data.
+## Available parameters
+For the input array, the following key values are required to be passed to the `Modal::start($data)` section;
+
+| key value        | Description           | Required  |
+| ------------- |:-------------:| -----:|
+| `action`      | Just any sensible action name to give to the modal. E.g `create` | `true` |
+| `model`      | An eloquent model that relates to this modal. Action and model are used to create a title for the modal      |   `true` |
+| `route` | Url for form handling      |    `true` |
+| `pjaxContainer` | Pjax container to be refreshed after submit      |    `false` |
+| `method` | Form method. E.g `PUT`     |    `true` |
+
+# Add a button to handle rendering of the modal
+By default, the `create` and `view` buttons allow modal popups. For any other button, you just have to customize it as follows;
+```php
+/**
+* Configure rendered buttons, or add your own
+*
+* @return void
+*/
+public function configureButtons()
+{
+    // editing the view button
+    $this->editToolbarButton('create', [
+       'showModal' => true,
+       'dataAttributes => [
+            // to optionally change the size of the modal. see https://getbootstrap.com/docs/4.0/components/modal/#optional-sizes
+           'modal-size' => 'modal-sm'
+       ]
+    ]);
+}
+```
 
 # Add a controller method to handle posting of the user's data
 This should also be pretty straightforward. The major change should be returning `json` instead of redirecting or rendering a view. Any validation errors will be displayed on the modal itself.
