@@ -1,7 +1,7 @@
-This are the usual table columns. Just like the `buttons`, also this can be customized. But first, they have to be added to the grid. If you used the command available to generate the grid, some of your model columns should already be there. Below is a sample copied from the [sample app's code](https://github.com/leantony/laravel-grid-app/blob/e6777b97a53ebbf80105f5533b53959b8c066655/app/Grids/UsersGrid.php#L40-L74);
+The grid consists both rows and columns - but of course, since it's all but a HTML table. And just like the `buttons`, also the rows and columns can be customized. But first, they have to be added to the grid. If you used the command available to generate the grid, some of your model columns should already be there. Below are sample columns from a generated grid copied from the [sample app's code](https://github.com/leantony/laravel-grid-app/blob/6e96abdb7c1d5c9616d6913752a7f21ccfc65c45/app/Grids/UsersGrid.php#L44);
 ```php
      /**
-     * Set the columns to be displayed. Check `docs/customize_columns.md` for more information
+     * Set the columns to be displayed.
      *
      * @return void
      * @throws \Exception if an error occurs during parsing of the data
@@ -12,7 +12,7 @@ This are the usual table columns. Just like the `buttons`, also this can be cust
             "id" => [
                 "label" => "ID",
                 "filter" => ["enabled" => true, "operator" => "="],
-                "styles" => ["column" => "col-md-2"]
+                "styles" => ["column" => "grid-w-10"]
             ],
             "name" => [
                 "search" => ["enabled" => true],
@@ -130,11 +130,14 @@ View sample usage below;
 > The `operator` option is ignored when you specify a query
 
 ### styles
+The grid comes with about 6 custom css classes that you can add to the columns to alter their widths. They are basically in the form of of `grid-w-x`, where x is a number from 5 to 70. The higher the number, 
+the wider your column becomes. However, you are not restricted to these. You can apply your own, as you wish
+
 + Possible values = `array`
 + Required = `false`
 
 This represents css styles for the grid columns, as well as the rows. possible values can be;
-+ `string|callable` **column** - Defines the styles for the `column` of the grid. E.g if you want one of the columns to be have a larger width. Defaults to `col-md-2`. For a callable, this you may define it;
++ `string|callable` **column** - Defines the styles for the `column` of the grid. E.g if you want one of the columns to be have a larger width. Defaults to `grid-w-10`. For a callable, this you may define it;
 ```php
 function() {
     //
@@ -151,14 +154,14 @@ Check sample usage below;
 // default
 "name" => [
     "styles" => [
-        "column" => "col-md-2",
+        "column" => "grid-w-10",
         "row" => null
     ],
 ]
 // adding row style as a string
 "name" => [
     "styles" => [
-        "column" => "col-md-2",
+        "column" => "grid-w-10",
         "row" => "success"
     ],
 ]
@@ -167,7 +170,7 @@ Check sample usage below;
 $loggedInUser = auth()->user();
 "name" => [
     "styles" => [
-        "column" => "col-md-2",
+        "column" => "grid-w-10",
         "row" => function($gridName, $gridItem) use ($loggedInUser) {
             return $gridItem->id === $loggedInUser->id ? "success" : null;
         }
@@ -240,7 +243,7 @@ Defines if a column would be sorted, when clicked on. Check sample usage below;
 ```php
 "name" => ["sort" => true];
 ```
-
+> The sort functionality on the grid is both ways. Just click on a column twice to toggle between sorting in ascending and descending order.
 
 ### presenter
 + possible values = `string|callable`
