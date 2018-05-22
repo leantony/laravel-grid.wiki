@@ -36,8 +36,8 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 // No need to change this. It is added for you.
 'gridId' => 'grid-id',
 
-// css class for the button. Defaults to `btn btn-default`
-'class' => 'btn btn-default';
+// css class for the button. Defaults to `btn btn-info`
+'class' => 'btn btn-info';
 
 // function that will be called to determine if the button will be displayed. Defaults to null
 'renderIf' => function() {return true;};
@@ -54,6 +54,9 @@ The button's PHP class uses the magic functions `__set` and `__get`, so you can 
 
 // if a user click on it would trigger a PJAX action. Defaults to false
 'pjaxEnabled' => true;
+
+// if a user clicks on it, a modal form will be triggered. Defaults to false
+'showModal' => true
 ```
 
 ## Button locations
@@ -81,7 +84,6 @@ public function configureButtons()
         ]);
     }
 ```
-> The `name` passed to the method should be a lowercase representation of the actual button's name. E.g if the name of the button is `Refresh` then you will pass in `refresh`.
 
 ## Adding custom buttons
 Within the `configureButtons` function, call the `makeCustomButton` and pass in any of the attributes listed above in the array.
@@ -115,7 +117,7 @@ public function configureButtons()
         $this->makeCustomButton([
             'icon' => 'fa-user',
             'name' => 'custom',
-            'class' => 'btn btn-default',
+            'class' => 'btn btn-info',
             // $gridName represents a short singular name for the grid. E.g `Users` for a grid name resolves to `user`
             // $gridItem represents the current data item being iterated on. It should be an eloquent model instance
             'url' => function($gridName, $gridItem) {
@@ -135,7 +137,7 @@ public function configureButtons()
         $this->makeCustomButton([
             'icon' => 'fa-user',
             'name' => 'custom',
-            'class' => 'btn btn-default',
+            'class' => 'btn btn-info',
             // no arguments for this callback
             'url' => function() {
                 return route('users.index');
@@ -182,6 +184,7 @@ Sometimes you might need to display a specific button, only when say, the user o
 And just like the section on adding buttons, it's generally the same approach for a button on the `toolbar`. The `renderIf` callback takes no arguments. Consider a case where you need to render the `create` button only when a user is logged in. Here's how you will do it;
 
 > Just note that the call is to the `editToolbarButton` in this case
+
 ```php
     //
     public function configureButtons()
@@ -203,7 +206,7 @@ public function configureButtons()
         $this->makeCustomButton([
             'icon' => 'fa-print',
             'name' => 'print',
-            'class' => 'btn btn-default',
+            'class' => 'btn btn-info',
             'renderCustom' => function ($data) {
                 // just make sure the custom view exists
                 return view('resources.buttons.print', $data)->render();
@@ -214,7 +217,7 @@ public function configureButtons()
 ```
 
 ## Enable/disable modal popup
-Please read the section on [how to add a modal popup](https://github.com/leantony/laravel-grid/wiki/Add-modal) so that you add a popup to your buttons action. Nonetheless, this is how you will enable/disable one.
+Please read the section on [how to add a modal popup](modals.md) so that you add a popup to your buttons action. Nonetheless, this is how you will enable/disable one.
 ```php
 public function configureButtons()
     {
